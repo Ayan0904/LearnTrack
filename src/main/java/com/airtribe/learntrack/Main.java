@@ -1,17 +1,59 @@
 package com.airtribe.learntrack;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+import com.airtribe.learntrack.customException.EntityNotFoundException;
+import com.airtribe.learntrack.service.CourseService;
+import com.airtribe.learntrack.service.EnrollmentService;
+import com.airtribe.learntrack.service.StudentService;
+import com.airtribe.learntrack.ui.CourseUI;
+import com.airtribe.learntrack.ui.EnrollmentUI;
+import com.airtribe.learntrack.ui.StudentUI;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+
+        StudentService studentService = new StudentService();
+        CourseService courseService = new CourseService();
+        EnrollmentService enrollmentService =
+                new EnrollmentService(studentService, courseService);
+
+        StudentUI studentUI = new StudentUI(scanner, studentService);
+        CourseUI courseUI = new CourseUI(scanner, courseService);
+        EnrollmentUI enrollmentUI =
+                new EnrollmentUI(scanner, enrollmentService);
+
+        boolean exit = false;
+
+        while (!exit) {
+            System.out.println("\n=== LearnTrack Main Menu ===");
+            System.out.println("1. Student Management");
+            System.out.println("2. Course Management");
+            System.out.println("3. Enrollment Management");
+            System.out.println("0. Exit");
+
+            try {
+                System.out.print("Enter choice : ");
+                int choice = scanner.nextInt();
+
+                switch (choice) {
+                    case 1 -> studentUI.showMenu();
+                    case 2 -> courseUI.showMenu();
+                    case 3 -> enrollmentUI.showMenu();
+                    case 0 -> exit = true;
+                    default -> System.out.println("Invalid option.");
+                }
+            } catch (EntityNotFoundException e) {
+                System.out.println(e.getMessage());
+            } catch (Exception e) {
+                System.out.println("Invalid input. Try again.");
+                scanner.nextLine();
+            }
         }
+
+        System.out.println("Exiting LearnTrack...");
     }
 }

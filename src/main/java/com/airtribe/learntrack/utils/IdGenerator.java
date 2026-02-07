@@ -1,8 +1,7 @@
-package com.airtribe.learntrack.ui;
+package com.airtribe.learntrack.utils;
 
 
 import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.atomic.AtomicLong;
 
 public class IdGenerator {
     private static final AtomicInteger studentId = new AtomicInteger(1);

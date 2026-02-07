@@ -1,7 +1,5 @@
 package com.airtribe.learntrack.entity;
 
-import com.airtribe.learntrack.ui.IdGenerator;
-
 public class Person {
     private final int id;
     private String firstName;
@@ -27,7 +25,7 @@ public class Person {
     }
 
     public String getDisplayName() {
-        return firstName + " " + lastName;
+        return "ID : " + this.id + ", name: " + firstName + " " + lastName;
     }
 
     // Getters and Setters

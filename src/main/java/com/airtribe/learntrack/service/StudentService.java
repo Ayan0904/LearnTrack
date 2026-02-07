@@ -2,6 +2,7 @@ package com.airtribe.learntrack.service;
 
 import com.airtribe.learntrack.customException.EntityNotFoundException;
 import com.airtribe.learntrack.entity.Student;
+import com.airtribe.learntrack.utils.IdGenerator;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -9,9 +10,16 @@ import java.util.List;
 
 public class StudentService {
 
-    private List<Student> studentList = new ArrayList<>();
+    private final List<Student> studentList = new ArrayList<>();
 
-    public void addStudent(Student student) {
+
+    public void addStudent(String firstName, String lastName, String batch, String email){
+        Student student = new Student(IdGenerator.nextStudentId(), firstName, lastName, batch, email);
+        studentList.add(student);
+    }
+
+    public void addStudent(String firstName, String lastName, String batch){
+        Student student = new Student(IdGenerator.nextStudentId(), firstName, lastName, batch);
         studentList.add(student);
     }
 
@@ -56,12 +64,36 @@ public class StudentService {
         }
     }
 
-    private Student findStudentById(int id) {
+    public Student findStudentById(int id) {
         for (Student student : studentList) {
             if (student.getId() == id) {
                 return student;
             }
         }
         throw new EntityNotFoundException("Student not found with id: " + id);
+    }
+
+    public boolean validateStudentId(int id){
+        try{
+            Student student = findStudentById(id);
+            return true;
+        } catch (EntityNotFoundException e){
+            return false;
+        }
+    }
+
+    public void deactivateStudent(int id){
+        Student student = findStudentById(id);
+        student.setActive(false);
+    }
+
+    public void activateStudent(int id){
+        Student student = findStudentById(id);
+        student.setActive(true);
+    }
+
+    public boolean isStudentActive(int id){
+        Student student = findStudentById(id);
+        return student.isActive();
     }
 }
