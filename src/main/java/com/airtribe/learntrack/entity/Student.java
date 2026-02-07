@@ -1,44 +1,22 @@
 package com.airtribe.learntrack.entity;
 
-public class Student {
-    private final int id;
-    private String firstName;
-    private String lastName;
+public class Student extends Person{
     private String batch;
-    private String email;
     private boolean active;
 
 
-    // Constructor overloading
-
-    public Student(int id, String firstName, String lastName, String batch, String email) {
-
-        // constructor chaining
-
-        this(id, firstName, lastName, batch);
-        this.email = email;
-    }
-
-    public Student(int id, String firstName, String lastName, String batch) {
-        this.id = id;
-        this.firstName = firstName;
-        this.lastName = lastName;
+    public Student(int id,String firstName, String lastName, String batch, String email) {
+        super(id, firstName, lastName, email);
         this.batch = batch;
         this.active = true;
     }
 
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
+    public Student(int id, String firstName, String lastName, String batch) {
+        super(id, firstName, lastName);
+        this.batch = batch;
+        this.active = true;
     }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
 
     public void setBatch(String batch) {
         this.batch = batch;
@@ -56,20 +34,9 @@ public class Student {
         return batch;
     }
 
-    public String getEmail() {
-        return email;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public int getId() {
-        return id;
+    @Override
+    public String getDisplayName() {
+        return "Student : " + super.getDisplayName() + " , Batch: " + batch;
     }
 
 
